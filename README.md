@@ -54,24 +54,24 @@ The R scripts load these packages as needed.
 
 ## Crossover analysis
 
-| Figure | Script | Analysis |
-| --- | --- | --- |
-| 3B | [`Crossover/CO_boxplot.R`](Crossover/CO_boxplot.R) | CO counts per gamete |
-| 3D | [`Crossover/CO-fraction_male.R`](Crossover/CO-fraction_male.R) | Male crossover distribution |
-| 3F | [`Crossover/CO-scatter_male.R`](Crossover/CO-scatter_male.R) | Male CO fractions by chromatin type |
-| S7A | [`Crossover/CO-fraction_female.R`](Crossover/CO-fraction_female.R) | Female crossover distribution |
-| S7B | [`Crossover/CO-scatter_female.R`](Crossover/CO-scatter_female.R) | Female CO fractions by chromatin type |
+| Analysis | Script |
+| --- | --- |
+| CO counts per gamete | [`Crossover/CO_boxplot.R`](Crossover/CO_boxplot.R) |
+| Male crossover distribution | [`Crossover/CO-fraction_male.R`](Crossover/CO-fraction_male.R) |
+| Male CO fractions by chromatin type | [`Crossover/CO-scatter_male.R`](Crossover/CO-scatter_male.R) |
+| Female crossover distribution | [`Crossover/CO-fraction_female.R`](Crossover/CO-fraction_female.R) |
+| Female CO fractions by chromatin type | [`Crossover/CO-scatter_female.R`](Crossover/CO-scatter_female.R) |
 
 ## CUT&Tag analysis
 
-| Step | Scripts and inputs | Figures |
-| --- | --- | --- |
-| Read preprocessing | Trim and align paired-end reads, filter alignments, remove duplicates, and exclude rDNA regions using [`cut-tag/rawdata_processing.sh`](cut-tag/rawdata_processing.sh). | |
-| Peak calling and annotation | Call peaks with [`cut-tag/peak_annotation/masc3.sh`](cut-tag/peak_annotation/masc3.sh), annotate them against TAIR12 with [`cut-tag/peak_annotation/chipseeker.R`](cut-tag/peak_annotation/chipseeker.R), and compare euchromatic peak-associated gene sets with [`cut-tag/peak_annotation/venn.R`](cut-tag/peak_annotation/venn.R). | 4A, 4B, S11A, S11B |
-| Motif discovery | [`cut-tag/motif/target_sequence.R`](cut-tag/motif/target_sequence.R) extracts strand-oriented sequences spanning the 2 kb upstream promoter and gene body for the 1,273 genes in the supplied [three-way overlap](cut-tag/peak_annotation/gene_set/3_overlap.csv). The resulting [FASTA](cut-tag/motif/3_overlap_promoter_genebody.fasta) was submitted to MEME with default settings. | 4C |
-| Genome-wide profiles | Generate bedGraph tracks with [`cut-tag/metaplot/bedgraph_generate.sh`](cut-tag/metaplot/bedgraph_generate.sh) and plot windowed signals with [`cut-tag/metaplot/metaplot.R`](cut-tag/metaplot/metaplot.R). The final active comparison is SPO11-1-FLAG versus ebs-SPO11-1-FLAG. For the other comparisons, select the relevant tracks and matching colors in the final plotting section. | 4D, 5E, S11C |
-| Peak overlap fractions | [`cut-tag/peak_fraction/calculate_fraction.R`](cut-tag/peak_fraction/calculate_fraction.R) computes direct interval overlaps and a chromosome-wise circular-shift control. [`cut-tag/peak_fraction/plot_fraction.R`](cut-tag/peak_fraction/plot_fraction.R) reads the included CSV results. | 4E, S12C |
-| TSS signal profiles and boxplots | Generate coverage tracks and deepTools matrices, then use the included TSS signal tables for the boxplots. See the [TSS profile workflow](cut-tag/profile_boxplot/README.md). | S9, S12A, S12B |
+| Step | Scripts and inputs |
+| --- | --- |
+| Read preprocessing | Trim and align paired-end reads, filter alignments, remove duplicates, and exclude rDNA regions using [`cut-tag/rawdata_processing.sh`](cut-tag/rawdata_processing.sh). |
+| Peak calling and annotation | Call peaks with [`cut-tag/peak_annotation/masc3.sh`](cut-tag/peak_annotation/masc3.sh), annotate them against TAIR12 with [`cut-tag/peak_annotation/chipseeker.R`](cut-tag/peak_annotation/chipseeker.R), and compare euchromatic peak-associated gene sets with [`cut-tag/peak_annotation/venn.R`](cut-tag/peak_annotation/venn.R). |
+| Motif discovery | [`cut-tag/motif/target_sequence.R`](cut-tag/motif/target_sequence.R) extracts strand-oriented sequences spanning the 2 kb upstream promoter and gene body for the 1,273 genes in the supplied [three-way overlap](cut-tag/peak_annotation/gene_set/3_overlap.csv). The resulting [FASTA](cut-tag/motif/3_overlap_promoter_genebody.fasta) was submitted to MEME with default settings. |
+| Genome-wide profiles | Generate bedGraph tracks with [`cut-tag/metaplot/bedgraph_generate.sh`](cut-tag/metaplot/bedgraph_generate.sh) and plot windowed signals with [`cut-tag/metaplot/metaplot.R`](cut-tag/metaplot/metaplot.R). The final active comparison is SPO11-1-FLAG versus ebs-SPO11-1-FLAG. For the other comparisons, select the relevant tracks and matching colors in the final plotting section. |
+| Peak overlap fractions | [`cut-tag/peak_fraction/calculate_fraction.R`](cut-tag/peak_fraction/calculate_fraction.R) computes direct interval overlaps and a chromosome-wise circular-shift control. [`cut-tag/peak_fraction/plot_fraction.R`](cut-tag/peak_fraction/plot_fraction.R) reads the included CSV results. |
+| TSS signal profiles and boxplots | Generate coverage tracks and deepTools matrices, then use the included TSS signal tables for the boxplots. See the [TSS profile workflow](cut-tag/profile_boxplot/README.md). |
 
 The reference utilities identify euchromatic transcripts and calculate gene and transposable-element coverage in sliding windows. [`tair12_genome/chromatin_split/euchromatin_genes.R`](tair12_genome/chromatin_split/euchromatin_genes.R) · [`tair12_genome/chromatin_split/te_gene_fraction.R`](tair12_genome/chromatin_split/te_gene_fraction.R)
 
